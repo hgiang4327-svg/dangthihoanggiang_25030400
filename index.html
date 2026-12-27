@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio · Đặng Thị Hoàng Giang | VNU-USSH</title>
+  <link rel="icon" type="image/png" href="assets/ussh-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Shimmering Stars Canvas -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Golden Butterflies -->
+  <div class="ambient-butterflies" aria-hidden="true">
+    <svg class="butterfly-float bf-1" viewBox="0 0 100 80" fill="none">
+      <defs>
+        <linearGradient id="wingGold1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff8d6" />
+          <stop offset="50%" stop-color="#f7d36c" />
+          <stop offset="100%" stop-color="#d89b24" />
+        </linearGradient>
+      </defs>
+      <g class="wing-left">
+        <path d="M50 40 C34 8, 4 6, 8 34 C11 50, 32 48, 50 42 Z" fill="url(#wingGold1)" opacity="0.92" stroke="#b98119" stroke-width="1.2"/>
+        <path d="M50 42 C36 48, 18 58, 26 70 C34 78, 48 64, 50 45 Z" fill="url(#wingGold1)" opacity="0.82" stroke="#b98119" stroke-width="1.1"/>
+        <circle cx="24" cy="26" r="3" fill="#fffdf0" opacity="0.9"/>
+      </g>
+      <g class="wing-right">
+        <path d="M50 40 C66 8, 96 6, 92 34 C89 50, 68 48, 50 42 Z" fill="url(#wingGold1)" opacity="0.92" stroke="#b98119" stroke-width="1.2"/>
+        <path d="M50 42 C64 48, 82 58, 74 70 C66 78, 52 64, 50 45 Z" fill="url(#wingGold1)" opacity="0.82" stroke="#b98119" stroke-width="1.1"/>
+        <circle cx="76" cy="26" r="3" fill="#fffdf0" opacity="0.9"/>
+      </g>
+      <ellipse cx="50" cy="43" rx="2.6" ry="15" fill="#7c5310"/>
+      <path d="M48.5 30 Q43 20 39 18 M51.5 30 Q57 20 61 18" stroke="#7c5310" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="butterfly-float bf-2" viewBox="0 0 100 80" fill="none">
+      <g class="wing-left">
+        <path d="M50 40 C34 8, 4 6, 8 34 C11 50, 32 48, 50 42 Z" fill="url(#wingGold1)" opacity="0.86" stroke="#c0881f" stroke-width="1.2"/>
+        <path d="M50 42 C36 48, 18 58, 26 70 C34 78, 48 64, 50 45 Z" fill="url(#wingGold1)" opacity="0.76" stroke="#c0881f" stroke-width="1.1"/>
+      </g>
+      <g class="wing-right">
+        <path d="M50 40 C66 8, 96 6, 92 34 C89 50, 68 48, 50 42 Z" fill="url(#wingGold1)" opacity="0.86" stroke="#c0881f" stroke-width="1.2"/>
+        <path d="M50 42 C64 48, 82 58, 74 70 C66 78, 52 64, 50 45 Z" fill="url(#wingGold1)" opacity="0.76" stroke="#c0881f" stroke-width="1.1"/>
+      </g>
+      <ellipse cx="50" cy="43" rx="2.5" ry="14" fill="#7c5310"/>
+    </svg>
+
+    <svg class="butterfly-float bf-3" viewBox="0 0 100 80" fill="none">
+      <g class="wing-left">
+        <path d="M50 40 C34 8, 4 6, 8 34 C11 50, 32 48, 50 42 Z" fill="url(#wingGold1)" opacity="0.88" stroke="#c0881f" stroke-width="1.2"/>
+        <path d="M50 42 C36 48, 18 58, 26 70 C34 78, 48 64, 50 45 Z" fill="url(#wingGold1)" opacity="0.78" stroke="#c0881f" stroke-width="1.1"/>
+      </g>
+      <g class="wing-right">
+        <path d="M50 40 C66 8, 96 6, 92 34 C89 50, 68 48, 50 42 Z" fill="url(#wingGold1)" opacity="0.88" stroke="#c0881f" stroke-width="1.2"/>
+        <path d="M50 42 C64 48, 82 58, 74 70 C66 78, 52 64, 50 45 Z" fill="url(#wingGold1)" opacity="0.78" stroke="#c0881f" stroke-width="1.1"/>
+      </g>
+      <ellipse cx="50" cy="43" rx="2.5" ry="14" fill="#7c5310"/>
+    </svg>
+  </div>
+
+  <!-- Minimal Line Icon Sprite (clean Lucide-style, works offline) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+    </symbol>
+    <symbol id="ic-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/>
+    </symbol>
+    <symbol id="ic-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>
+    </symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>
+    </symbol>
+    <symbol id="ic-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>
+    </symbol>
+    <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20s-7-4.4-9.2-8.5C1.3 8.6 3.1 5 6.8 5c2 0 3.7 1.1 5.2 2.8C13.5 6.1 15.2 5 17.2 5c3.7 0 5.5 3.6 4 6.5C19 15.6 12 20 12 20z"/>
+    </symbol>
+    <symbol id="ic-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/>
+    </symbol>
+    <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>
+    </symbol>
+    <symbol id="ic-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/>
+    </symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/>
+    </symbol>
+    <symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="5"/><path d="M8.5 13L7 21l5-2.6L17 21l-1.5-8"/>
+    </symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </symbol>
+    <symbol id="ic-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+    </symbol>
+  </svg>
+
+  <div class="site-shell">
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header" id="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="#gioi-thieu" class="brand" data-nav="page-1">
+            <div class="brand-logo-wrap">
+              <img src="assets/ussh-logo.png" alt="Logo Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN (USSH)" />
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">Đặng Thị Hoàng Giang</span>
+              <span class="brand-sub">VNU-USSH · Đông Nam Á học</span>
+            </div>
+          </a>
+
+          <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Mở menu điều hướng">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </button>
+
+          <nav class="main-nav" id="main-nav" aria-label="Điều hướng chính">
+            <button class="nav-btn active" data-target="page-1">
+              <span class="nav-num">01</span> Giới thiệu
+            </button>
+            <button class="nav-btn" data-target="page-2">
+              <span class="nav-num">02</span> Bài tập / Dự án
+            </button>
+            <button class="nav-btn" data-target="page-3">
+              <span class="nav-num">03</span> Tổng kết khóa học
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN ==================== -->
+    <main>
+      <div class="container">
+        <!-- ================================================================
+             TRANG 1: GIỚI THIỆU BẢN THÂN
+             ================================================================ -->
+        <section class="page-section active" id="page-1" aria-label="Trang 1: Giới thiệu bản thân">
+          <!-- Hero -->
+          <div class="hero-card glass-card">
+            <div class="hero-content">
+              <span class="eyebrow">
+                <span class="star-spark">✦</span> Digital Portfolio · VNU1001 QHX 8 <span class="star-spark delay-1">✦</span>
+              </span>
+              <h1 class="hero-name">
+                <span class="gold-shimmer-text">Đặng Thị Hoàng Giang</span>
+              </h1>
+              <div class="hero-role">
+                <span>Sinh viên năm hai · Đông Nam Á học · USSH - ĐHQGHN</span>
+              </div>
+              <p class="hero-intro">
+                Xin chào! Mình là Hoàng Giang, sinh viên ngành Đông Nam Á học tại Trường Đại học Khoa học Xã hội và Nhân văn - Đại học Quốc gia Hà Nội. Dưới đây là thông tin chi tiết và định hướng học tập của mình trong thời đại số.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-nav="page-2">
+                  Khám phá Dự án &amp; Bài tập
+                </button>
+                <button class="btn btn-secondary" data-nav="page-3">
+                  Đọc Tổng kết khóa học →
+                </button>
+              </div>
+              <div class="hero-meta-strip">
+                <span class="meta-pill">MSV: 25030400</span>
+                <span class="meta-pill">Lớp HP: VNU1001 QHX 8</span>
+                <span class="meta-pill">6 Bài tập tiêu biểu</span>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="portrait-halo">
+                <span class="star-deco sd-1">✦</span>
+                <span class="star-deco sd-2">✧</span>
+                <span class="star-deco sd-3">✦</span>
+
+                <svg class="butterfly-float bf-hero" viewBox="0 0 100 80" fill="none" aria-hidden="true">
+                  <g class="wing-left">
+                    <path d="M50 40 C34 8, 4 6, 8 34 C11 50, 32 48, 50 42 Z" fill="url(#wingGold1)" stroke="#b67d18" stroke-width="1.3"/>
+                    <path d="M50 42 C36 48, 18 58, 26 70 C34 78, 48 64, 50 45 Z" fill="url(#wingGold1)" opacity="0.86" stroke="#b67d18" stroke-width="1.1"/>
+                    <circle cx="24" cy="26" r="3.4" fill="#fffdf2"/>
+                    <circle cx="34" cy="58" r="2.2" fill="#fffdf2" opacity="0.9"/>
+                  </g>
+                  <g class="wing-right">
+                    <path d="M50 40 C66 8, 96 6, 92 34 C89 50, 68 48, 50 42 Z" fill="url(#wingGold1)" stroke="#b67d18" stroke-width="1.3"/>
+                    <path d="M50 42 C64 48, 82 58, 74 70 C66 78, 52 64, 50 45 Z" fill="url(#wingGold1)" opacity="0.86" stroke="#b67d18" stroke-width="1.1"/>
+                    <circle cx="76" cy="26" r="3.4" fill="#fffdf2"/>
+                    <circle cx="66" cy="58" r="2.2" fill="#fffdf2" opacity="0.9"/>
+                  </g>
+                  <ellipse cx="50" cy="43" rx="2.7" ry="15" fill="#704a0c"/>
+                  <path d="M48.5 30 Q43 20 39 18 M51.5 30 Q57 20 61 18" stroke="#704a0c" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+
+                <div class="floating-badge fb-top">Đông Nam Á học</div>
+                <div class="portrait-frame">
+                  <img src="assets/avatar.jpg" alt="Ảnh đại diện Đặng Thị Hoàng Giang" />
+                </div>
+                <div class="floating-badge fb-bottom">USSH · ĐHQGHN</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thông tin cá nhân chi tiết -->
+          <div class="content-block">
+            <h2 class="block-heading">Thông tin cá nhân</h2>
+            <div class="info-grid">
+              <div class="info-item glass-card">
+                <div class="info-icon"><svg class="line-ic"><use href="#ic-user"/></svg></div>
+                <div>
+                  <div class="info-label">Họ và tên</div>
+                  <div class="info-value">Đặng Thị Hoàng Giang</div>
+                </div>
+              </div>
+              <div class="info-item glass-card">
+                <div class="info-icon"><svg class="line-ic"><use href="#ic-id"/></svg></div>
+                <div>
+                  <div class="info-label">Mã sinh viên</div>
+                  <div class="info-value">25030400</div>
+                </div>
+              </div>
+              <div class="info-item glass-card">
+                <div class="info-icon"><svg class="line-ic"><use href="#ic-school"/></svg></div>
+                <div>
+                  <div class="info-label">Trường</div>
+                  <div class="info-value">Trường Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN (USSH)</div>
+                </div>
+              </div>
+              <div class="info-item glass-card">
+                <div class="info-icon"><svg class="line-ic"><use href="#ic-book"/></svg></div>
+                <div>
+                  <div class="info-label">Ngành học</div>
+                  <div class="info-value">Đông Nam Á học</div>
+                </div>
+              </div>
+              <div class="info-item glass-card">
+                <div class="info-icon"><svg class="line-ic"><use href="#ic-hash"/></svg></div>
+                <div>
+                  <div class="info-label">Lớp học phần</div>
+                  <div class="info-value">VNU1001 QHX 8</div>
+                </div>
+              </div>
+              <div class="info-item glass-card">
+                <div class="info-icon"><svg class="line-ic"><use href="#ic-heart"/></svg></div>
+                <div>
+                  <div class="info-label">Sở thích</div>
+                  <div class="info-value">Nghe nhạc, xem phim, chụp ảnh, học ngôn ngữ</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mục tiêu học tập & Mục tiêu Portfolio -->
+          <div class="content-block">
+            <div class="goals-grid">
+              <article class="goal-card glass-card">
+                <h3><svg class="line-ic title-ic"><use href="#ic-compass"/></svg> Mục tiêu học tập &amp; Định hướng nghề nghiệp</h3>
+                <p>
+                  Phát triển toàn diện kiến thức và kỹ năng về khu vực Đông Nam Á, đặc biệt là năng lực ngoại ngữ, giao tiếp liên văn hóa và nghiên cứu các vấn đề kinh tế, văn hóa, xã hội của khu vực. Đồng thời, chủ động làm chủ các công cụ công nghệ số và ứng dụng AI vào học tập, nghiên cứu, xử lý thông tin và công việc thực tiễn, hướng tới trở thành một nhân sự có chuyên môn, tư duy hội nhập và khả năng thích ứng trong môi trường quốc tế.
+                </p>
+              </article>
+
+              <article class="goal-card glass-card">
+                <h3><svg class="line-ic title-ic"><use href="#ic-target"/></svg> Mục tiêu của Portfolio này</h3>
+                <p>
+                  Hệ thống hóa các sản phẩm học tập, kiến thức và kỹ năng công nghệ đã tích lũy trong môn học “Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo”. Qua đó, minh chứng cho năng lực tự học, tư duy logic, khả năng tìm kiếm và đánh giá thông tin, cũng như việc vận dụng các công cụ số và AI vào học tập, nghiên cứu và tìm hiểu các vấn đề liên quan đến khu vực Đông Nam Á.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="page-pager end-only">
+            <button class="btn btn-primary" data-nav="page-2">
+              Trang 2: Các Dự án &amp; Bài tập tiêu biểu →
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TRANG 2: CÁC DỰ ÁN & BÀI TẬP TIÊU BIỂU (6 MỤC)
+             ================================================================ -->
+        <section class="page-section" id="page-2" aria-label="Trang 2: Các Dự án và Bài tập tiêu biểu">
+          <div class="section-header">
+            <span class="eyebrow">
+              <span class="star-spark">✦</span> Trang 02 · Minh chứng học tập <span class="star-spark delay-2">✦</span>
+            </span>
+            <h1 class="section-title">
+              <span class="gold-shimmer-text">Các Dự án &amp; Bài tập tiêu biểu</span>
+            </h1>
+            <p class="section-subtitle">
+              Dưới đây là 6 bài tập lớn minh chứng cho sự tiến bộ và khả năng làm chủ các công cụ số của mình trong suốt khóa học.
+            </p>
+            <div class="bling-divider"><span class="star-spark">✦</span></div>
+          </div>
+
+          <!-- Toolbar -->
+          <div class="projects-toolbar glass-card">
+            <div class="toolbar-stats">
+              <span class="toolbar-badge">6 file .docx đính kèm</span>
+              <span>Nhấn vào từng mục để xem chi tiết nội dung và ảnh minh họa</span>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary btn-sm" id="btn-expand-all">Mở rộng tất cả</button>
+              <button class="btn btn-secondary btn-sm" id="btn-collapse-all">Thu gọn tất cả</button>
+            </div>
+          </div>
+
+          <div class="accordion-list" id="projects-accordion">
+            <!-- ==================== BÀI 1 ==================== -->
+            <article class="project-item open" data-project-id="bai1">
+              <button class="project-trigger" type="button" aria-expanded="true">
+                <div class="project-head-left">
+                  <span class="project-chevron"><svg width="16" height="16"><use href="#ic-chevron"/></svg></span>
+                  <div>
+                    <div class="project-kicker-row">
+                      <span class="project-chap-tag">Mục 1.4 · Quản lý tệp tin</span>
+                    </div>
+                    <h2 class="project-title">Bài 1 - Bài tập 1 của mục 1.4: Thao tác cơ bản với tệp tin và thư mục</h2>
+                    <p class="project-desc">Trình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập, kèm ảnh chụp minh họa.</p>
+                  </div>
+                </div>
+              </button>
+              <div class="project-body-wrap">
+                <div class="project-body-inner">
+                  <div class="project-content">
+                    <div class="project-detail-box">
+                      <h4>Cấu trúc thư mục thực hành &amp; quy tắc đặt tên</h4>
+                      <div class="folder-tree">
+                        <div class="tree-row"><strong>OneDrive › Hoang - Personal › Documents</strong></div>
+                        <div class="tree-row">└── <strong>ThucHanh_DangThiHoangGiang</strong> <span class="tree-note">(Quy tắc: LoaiThuMuc_HoTenKhongDau)</span></div>
+                        <div class="tree-row">&nbsp;&nbsp;&nbsp;&nbsp;├── <strong>TaiLieu</strong> <span class="tree-note">(Thư mục con lưu trữ tài liệu chính)</span></div>
+                        <div class="tree-row">&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── GhiChuQuanTrong.txt <span class="tree-note">(Sao chép · Xóa · Khôi phục từ Recycle Bin)</span></div>
+                        <div class="tree-row">&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── DiChuyen.txt <span class="tree-note">(Di chuyển bằng Cut &amp; Paste · Shift + Delete)</span></div>
+                        <div class="tree-row">&nbsp;&nbsp;&nbsp;&nbsp;└── GhiChuQuanTrong.txt <span class="tree-note">(Đổi tên từ GhiChu.txt)</span></div>
+                      </div>
+
+                      <div class="step-chip-grid">
+                        <div class="step-chip"><strong>1–4. Khởi tạo</strong>Mở File Explorer (Win + E), tạo <code>ThucHanh_DangThiHoangGiang</code></div>
+                        <div class="step-chip"><strong>5–6. Tạo &amp; Đổi tên</strong>Tạo <code>GhiChu.txt</code> → đổi tên <code>GhiChuQuanTrong.txt</code></div>
+                        <div class="step-chip"><strong>7–9. Sao chép &amp; Di chuyển</strong>Tạo <code>TaiLieu</code>, Copy (Ctrl+C) &amp; Cut (Ctrl+X) tệp tin</div>
+                        <div class="step-chip"><strong>10–12. Xóa &amp; Khôi phục</strong>Delete vào thùng rác, Shift+Delete &amp; Restore tệp</div>
+                      </div>
+                    </div>
+
+                    <div class="project-detail-box">
+                      <h4>Ảnh chụp minh họa thực hành (nhấn để phóng to)</h4>
+                      <div class="media-gallery">
+                        <figure class="media-card contain-img" data-lightbox="assets/media/bai1/image4.png" data-caption="Bước 3: Tạo thư mục ThucHanh_DangThiHoangGiang">
+                          <img src="assets/media/bai1/image4.png" alt="Tạo thư mục ThucHanh_DangThiHoangGiang" />
+                          <figcaption class="media-caption">Tạo thư mục ThucHanh_DangThiHoangGiang</figcaption>
+                        </figure>
+                        <figure class="media-card contain-img" data-lightbox="assets/media/bai1/image8.png" data-caption="Bước 7: Tạo thư mục con TaiLieu">
+                          <img src="assets/media/bai1/image8.png" alt="Tạo thư mục con TaiLieu" />
+                          <figcaption class="media-caption">Tạo thư mục con TaiLieu</figcaption>
+                        </figure>
+                        <figure class="media-card contain-img" data-lightbox="assets/media/bai1/image10.png" data-caption="Bước 9: Di chuyển tệp DiChuyen.txt bằng Cut (Ctrl+X)">
+                          <img src="assets/media/bai1/image10.png" alt="Cut tệp DiChuyen.txt" />
+                          <figcaption class="media-caption">Di chuyển tệp (Cut &amp; Paste)</figcaption>
+                        </figure>
+                        <figure class="media-card contain-img" data-lightbox="assets/media/bai1/image13.png" data-caption="Bước 11: Xác nhận xóa vĩnh viễn (Shift + Delete)">
+                          <img src="assets/media/bai1/image13.png" alt="Hộp thoại xóa vĩnh viễn" />
+                          <figcaption class="media-caption">Xóa vĩnh viễn (Shift + Delete)</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+
+                    <div class="docx-attachment-bar" data-docx-bar="bai1"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ==================== BÀI 2 ==================== -->
+            <article class="project-item" data-project-id="bai2">
+              <button class="project-trigger" type="button" aria-expanded="false">
+                <div class="project-head-left">
+                  <span class="project-chevron"><svg width="16" height="16"><use href="#ic-chevron"/></svg></span>
+                  <div>
+                    <div class="project-kicker-row">
+                      <span class="project-chap-tag">Mục 2.4 · Học thuật &amp; ASEAN</span>
+                    </div>
+                    <h2 class="project-title">Bài 2 - Bài tập 2 của mục 2.4: Tìm kiếm và đánh giá thông tin học thuật</h2>
+                    <p class="project-desc">Trình bày kết quả tìm kiếm học thuật bằng các toán tử nâng cao và bảng đánh giá nguồn tin đã thực hiện.</p>
+                  </div>
+                </div>
+              </button>
+              <div class="project-body-wrap">
+                <div class="project-body-inner">
+                  <div class="project-content">
+                    <div class="project-detail-box">
+                      <h4>Đề tài: Vai trò của ASEAN trong xây dựng bản sắc khu vực Đông Nam Á giai đoạn 2007–2025</h4>
+                      <p style="margin:0 0 8px;font-size:0.89rem;color:var(--ink-secondary);">
+                        Sử dụng <strong>Google Scholar</strong>, tạp chí khoa học chuyên ngành, sách chuyên khảo và văn kiện chính thức của ASEAN với các từ khóa tiếng Anh:
+                      </p>
+                      <div class="keyword-pills">
+                        <span class="kw-pill">"ASEAN identity"</span>
+                        <span class="kw-pill">"Southeast Asian regional identity"</span>
+                        <span class="kw-pill">"ASEAN community building"</span>
+                        <span class="kw-pill">"regional identity construction"</span>
+                      </div>
+                      <p style="margin:10px 0 0;font-size:0.85rem;color:var(--ink-muted);">
+                        Tổng cộng chọn lọc <strong>10 tài liệu uy tín</strong> (7 bài báo khoa học, 1 sách chuyên khảo, 2 văn kiện chính thức) dựa trên 5 tiêu chí: <em>tác giả, cơ quan xuất bản, phương pháp nghiên cứu, trích dẫn và tính cập nhật</em>.
+                      </p>
+                    </div>
+
+                    <div class="project-detail-box">
+                      <h4>Bảng tổng hợp và đánh giá độ tin cậy của 10 nguồn tài liệu</h4>
+                      <div class="table-wrap">
+                        <table class="data-table">
+                          <thead>
+                            <tr>
+                              <th>STT</th>
+                              <th>Tài liệu &amp; Năm</th>
+                              <th>Nguồn xuất bản / Nhận xét nổi bật</th>
+                              <th>Xếp hạng</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>1</td>
+                              <td><strong>Rattanasevee (2023)</strong>, <em>Understanding and Prospect of Identity Construction in ASEAN Integration</em></td>
+                              <td>Tạp chí <em>International Studies</em>; lập luận lý thuyết và tài liệu tham khảo rõ ràng.</td>
+                              <td><span class="rank-badge rank-high">Cao</span></td>
+                            </tr>
+                            <tr>
+                              <td>2</td>
+                              <td><strong>Houston (2024)</strong>, <em>‘Writing’ and sustaining Asian regionalism</em></td>
+                              <td>Tạp chí <em>Southeast Asia Research</em>; có DOI rõ ràng, phân tích diễn ngôn chính thức ASEAN.</td>
+                              <td><span class="rank-badge rank-high">Cao</span></td>
+                            </tr>
+                            <tr>
+                              <td>3</td>
+                              <td><strong>Lee, Hamid &amp; Hardy (2023)</strong>, <em>English and regional identity in ASEAN</em></td>
+                              <td>Tạp chí <em>World Englishes</em>; có DOI và phương pháp phân tích học thuật.</td>
+                              <td><span class="rank-badge rank-high">Cao</span></td>
+                            </tr>
+                            <tr>
+                              <td>4</td>
+                              <td><strong>Concepcion (2025)</strong>, <em>Constructing ASEAN Identity Through Shared Cultural Heritage...</em></td>
+                              <td>Tạp chí <em>SUVANNABHUMI</em>; nguồn rất mới về di sản văn hóa chung và đoàn kết xã hội.</td>
+                              <td><span class="rank-badge rank-high">Cao</span></td>
+                            </tr>
+                            <tr>
+                              <td>5</td>
+                              <td><strong>Baba (2016)</strong>, <em>Regional Commonalities and Regional Identities</em></td>
+                              <td><em>Journal of Current Southeast Asian Affairs</em>; nền tảng lý thuyết bản sắc &amp; giá trị chung.</td>
+                              <td><span class="rank-badge rank-high">Cao</span></td>
+                            </tr>
+                            <tr>
+                              <td>6</td>
+                              <td><strong>Jönsson (2010)</strong>, <em>Unity-in-Diversity: Regional Identity-building in Southeast Asia</em></td>
+                              <td><em>Journal of Current Southeast Asian Affairs</em>; tốt cho cơ sở lý thuyết, xuất bản khá lâu.</td>
+                              <td><span class="rank-badge rank-mid">Khá</span></td>
+                            </tr>
+                            <tr>
+                              <td>7</td>
+                              <td><strong>Roberts (2011)</strong>, <em>Region and Identity: The Many Faces of Southeast Asia</em></td>
+                              <td>Tạp chí <em>Asian Politics &amp; Policy</em>; có DOI rõ ràng, chưa cập nhật sau 2011.</td>
+                              <td><span class="rank-badge rank-midhigh">Khá cao</span></td>
+                            </tr>
+                            <tr>
+                              <td>8</td>
+                              <td><strong>Acharya (2012)</strong>, <em>The Making of Southeast Asia: International Relations of a Region</em></td>
+                              <td>Sách chuyên khảo (ISEAS); cơ sở lý thuyết và lịch sử sâu sắc về khu vực Đông Nam Á.</td>
+                              <td><span class="rank-badge rank-high">Cao</span></td>
+                            </tr>
+                            <tr>
+                              <td>9</td>
+                              <td><strong>ASEAN (2008)</strong>, <em>The ASEAN Charter</em></td>
+                              <td>Văn kiện chính thức có giá trị pháp lý thể hiện cam kết xây dựng bản sắc chung.</td>
+                              <td><span class="rank-badge rank-high">Cao</span></td>
+                            </tr>
+                            <tr>
+                              <td>10</td>
+                              <td><strong>ASEAN (2020)</strong>, <em>The Narrative of ASEAN Identity</em></td>
+                              <td>Văn kiện được lãnh đạo ASEAN thông qua năm 2020, kiểm chứng trực tiếp trên trang chủ.</td>
+                              <td><span class="rank-badge rank-high">Cao</span></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="docx-attachment-bar" data-docx-bar="bai2"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ==================== BÀI 3 ==================== -->
+            <article class="project-item" data-project-id="bai3">
+              <button class="project-trigger" type="button" aria-expanded="false">
+                <div class="project-head-left">
+                  <span class="project-chevron"><svg width="16" height="16"><use href="#ic-chevron"/></svg></span>
+                  <div>
+                    <div class="project-kicker-row">
+                      <span class="project-chap-tag">Mục 3.4 · Prompt Engineering</span>
+                    </div>
+                    <h2 class="project-title">Bài 3 - Bài tập 2 của mục 3.4: Viết Prompt hiệu quả cho các tác vụ học tập</h2>
+                    <p class="project-desc">Trình bày sự so sánh giữa Prompt ban đầu và Prompt cải tiến cùng kết quả đầu ra từ AI.</p>
+                  </div>
+                </div>
+              </button>
+              <div class="project-body-wrap">
+                <div class="project-body-inner">
+                  <div class="project-content">
+                    <div class="project-detail-box">
+                      <h4>Thử nghiệm 3 cấp độ Prompt trên ChatGPT</h4>
+                      <div class="prompt-tabs" role="tablist">
+                        <button class="prompt-tab-btn active" data-ptab="pt1">Tác vụ 1: Tóm tắt tài liệu</button>
+                        <button class="prompt-tab-btn" data-ptab="pt2">Tác vụ 2: Giải thích khái niệm</button>
+                        <button class="prompt-tab-btn" data-ptab="pt3">Tác vụ 3: Tạo câu hỏi ôn tập</button>
+                      </div>
+
+                      <div class="prompt-panel active" id="pt1">
+                        <div class="prompt-compare-grid">
+                          <div class="prompt-tier-card">
+                            <span class="tier-label">Prompt 1 · Cơ bản</span>
+                            <p class="prompt-quote">“Hãy tóm tắt tác động của AI đến việc học tập của sinh viên đại học.”</p>
+                            <p class="prompt-note">Cho cái nhìn khái quát nhưng đầu ra còn chung chung, chưa định hướng rõ cấu trúc.</p>
+                          </div>
+                          <div class="prompt-tier-card">
+                            <span class="tier-label">Prompt 2 · Cải tiến</span>
+                            <p class="prompt-quote">“Hãy tóm tắt nội dung về tác động của AI đến việc học tập của sinh viên đại học trong khoảng 200 từ. Trình bày lợi ích, hạn chế và cách sử dụng AI hiệu quả...”</p>
+                            <p class="prompt-note">Rõ ràng hơn nhờ giới hạn độ dài và chia mục lợi ích / hạn chế / giải pháp.</p>
+                          </div>
+                          <div class="prompt-tier-card tier-adv">
+                            <span class="tier-label">Prompt 3 · Nâng cao</span>
+                            <p class="prompt-quote">“Bạn hãy đóng vai một trợ lý nghiên cứu học thuật... Giữ nguyên ý chính, không tự thêm số liệu không có căn cứ. Sau phần tóm tắt, nêu 3 ý quan trọng nhất cần ghi nhớ.”</p>
+                            <p class="prompt-note">Cấu trúc chặt chẽ, giao vai trò rõ ràng và kiểm soát hiện tượng AI bịa đặt thông tin.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="prompt-panel" id="pt2">
+                        <div class="prompt-compare-grid">
+                          <div class="prompt-tier-card">
+                            <span class="tier-label">Prompt 1 · Cơ bản</span>
+                            <p class="prompt-quote">“AI tạo sinh là gì? Hãy giải thích dễ hiểu.”</p>
+                            <p class="prompt-note">Giúp hiểu sơ bộ nhưng ít liên hệ tới ứng dụng học tập thực tế của sinh viên.</p>
+                          </div>
+                          <div class="prompt-tier-card">
+                            <span class="tier-label">Prompt 2 · Cải tiến</span>
+                            <p class="prompt-quote">“Hãy giải thích khái niệm AI tạo sinh bằng ngôn ngữ đơn giản, phù hợp sinh viên đại học... Đưa ra 2 ví dụ thực tế về việc sử dụng ChatGPT trong học tập.”</p>
+                            <p class="prompt-note">Cung cấp kiến thức cụ thể hơn và kèm ví dụ minh họa sát thực tế.</p>
+                          </div>
+                          <div class="prompt-tier-card tier-adv">
+                            <span class="tier-label">Prompt 3 · Nâng cao</span>
+                            <p class="prompt-quote">“Đóng vai giảng viên đại học hướng dẫn sinh viên mới... Đưa tình huống phân biệt hỗ trợ vs phụ thuộc AI và đặt 2 câu hỏi kiểm tra kèm đáp án ở cuối.”</p>
+                            <p class="prompt-note">Trình bày như một bài giảng ngắn có tương tác, hỗ trợ ghi nhớ sâu hơn.</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="prompt-panel" id="pt3">
+                        <div class="prompt-compare-grid">
+                          <div class="prompt-tier-card">
+                            <span class="tier-label">Prompt 1 · Cơ bản</span>
+                            <p class="prompt-quote">“Hãy tạo 10 câu hỏi ôn tập về việc sử dụng AI trong học tập.”</p>
+                            <p class="prompt-note">Câu hỏi đơn giản, chủ yếu kiểm tra mức độ nhận biết kiến thức chung.</p>
+                          </div>
+                          <div class="prompt-tier-card">
+                            <span class="tier-label">Prompt 2 · Cải tiến</span>
+                            <p class="prompt-quote">“Tạo 10 câu hỏi ôn tập về sử dụng AI có trách nhiệm (5 trắc nghiệm, 5 tự luận)... Cung cấp đáp án và giải thích ngắn gọn.”</p>
+                            <p class="prompt-note">Bộ câu hỏi đa dạng hơn và có đáp án để sinh viên tự đánh giá.</p>
+                          </div>
+                          <div class="prompt-tier-card tier-adv">
+                            <span class="tier-label">Prompt 3 · Nâng cao</span>
+                            <p class="prompt-quote">“Đóng vai giảng viên đại học... gồm 4 câu nhận biết, 3 thông hiểu và 3 vận dụng. Kết hợp tình huống thực tế, đặt đáp án ở cuối để sinh viên tự làm trước.”</p>
+                            <p class="prompt-note">Phân hóa theo thang nhận thức Bloom, phù hợp cho ôn thi bậc đại học.</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="project-detail-box">
+                      <h4>Minh chứng kết quả thực nghiệm từ ChatGPT</h4>
+                      <div class="media-gallery">
+                        <figure class="media-card" data-lightbox="assets/media/bai3/image3.png" data-caption="Tác vụ 1 — Prompt nâng cao đóng vai trợ lý nghiên cứu học thuật">
+                          <img src="assets/media/bai3/image3.png" alt="Kết quả Prompt nâng cao tác vụ 1" />
+                          <figcaption class="media-caption">Tác vụ 1: Prompt nâng cao</figcaption>
+                        </figure>
+                        <figure class="media-card" data-lightbox="assets/media/bai3/image6.png" data-caption="Tác vụ 2 — Prompt nâng cao đóng vai giảng viên đại học">
+                          <img src="assets/media/bai3/image6.png" alt="Kết quả Prompt nâng cao tác vụ 2" />
+                          <figcaption class="media-caption">Tác vụ 2: Prompt nâng cao</figcaption>
+                        </figure>
+                        <figure class="media-card" data-lightbox="assets/media/bai3/image9.png" data-caption="Tác vụ 3 — Bộ câu hỏi 3 mức độ nhận biết, thông hiểu, vận dụng">
+                          <img src="assets/media/bai3/image9.png" alt="Kết quả Prompt nâng cao tác vụ 3" />
+                          <figcaption class="media-caption">Tác vụ 3: Bộ 10 câu hỏi 3 mức độ</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+
+                    <div class="docx-attachment-bar" data-docx-bar="bai3"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ==================== BÀI 4 ==================== -->
+            <article class="project-item" data-project-id="bai4">
+              <button class="project-trigger" type="button" aria-expanded="false">
+                <div class="project-head-left">
+                  <span class="project-chevron"><svg width="16" height="16"><use href="#ic-chevron"/></svg></span>
+                  <div>
+                    <div class="project-kicker-row">
+                      <span class="project-chap-tag">Mục 4.4 · Cộng tác trực tuyến</span>
+                    </div>
+                    <h2 class="project-title">Bài 4 - Bài tập 3 của mục 4.4: Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h2>
+                    <p class="project-desc">Trình bày minh chứng về việc sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp trực tuyến.</p>
+                  </div>
+                </div>
+              </button>
+              <div class="project-body-wrap">
+                <div class="project-body-inner">
+                  <div class="project-content">
+                    <div class="project-detail-box">
+                      <h4>Dự án Nhóm số 3: “Tầm ảnh hưởng của mạng xã hội đến người trẻ ngày nay”</h4>
+                      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-secondary);">
+                        <strong>Vai trò cá nhân:</strong> Tìm kiếm tài liệu về tác động tích cực và tiêu cực của mạng xã hội đối với học tập, tâm lý, giao tiếp và lối sống; chọn lọc, tổng hợp ý chính trên Google Drive và cùng viết, phản biện báo cáo trên Google Docs trong 7 ngày.
+                      </p>
+                      <div class="media-gallery cols-2">
+                        <figure class="media-card" data-lightbox="assets/media/bai4/image1.png" data-caption="1. Trello — Phân chia công việc và theo dõi tiến độ dự án (Cần làm / Đang làm / Đã xong)">
+                          <img src="assets/media/bai4/image1.png" alt="Bảng Trello dự án nhóm" />
+                          <figcaption class="media-caption">1. Trello · Quản lý &amp; phân chia công việc</figcaption>
+                        </figure>
+                        <figure class="media-card" data-lightbox="assets/media/bai4/image2.png" data-caption="2. Google Docs — Cùng soạn thảo, nhận xét và chỉnh sửa báo cáo trực tuyến">
+                          <img src="assets/media/bai4/image2.png" alt="Google Docs báo cáo nhóm" />
+                          <figcaption class="media-caption">2. Google Docs · Soạn thảo &amp; chỉnh sửa</figcaption>
+                        </figure>
+                        <figure class="media-card" data-lightbox="assets/media/bai4/image3.png" data-caption="3. Google Drive — Lưu trữ tập trung thư mục Dự án mạng xã hội và người trẻ">
+                          <img src="assets/media/bai4/image3.png" alt="Google Drive lưu trữ tài liệu nhóm" />
+                          <figcaption class="media-caption">3. Google Drive · Lưu trữ &amp; chia sẻ tài liệu</figcaption>
+                        </figure>
+                        <figure class="media-card" data-lightbox="assets/media/bai4/image4.png" data-caption="4. Messenger — Trao đổi tiến độ, nhắc deadline và phản hồi nhanh chóng">
+                          <img src="assets/media/bai4/image4.png" alt="Messenger trao đổi nhóm" />
+                          <figcaption class="media-caption">4. Messenger · Liên lạc &amp; cập nhật tiến độ</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+
+                    <div class="project-detail-box">
+                      <h4>Quy trình triển khai dự án trong 7 ngày</h4>
+                      <div class="timeline-row">
+                        <div class="timeline-step"><div class="timeline-day">Ngày 1</div>Lên ý tưởng &amp; phân chia trên Trello</div>
+                        <div class="timeline-step"><div class="timeline-day">Ngày 2</div>Tìm kiếm &amp; thu thập tài liệu tin cậy</div>
+                        <div class="timeline-step"><div class="timeline-day">Ngày 3</div>Tổng hợp, lưu trữ lên Google Drive</div>
+                        <div class="timeline-step"><div class="timeline-day">Ngày 4</div>Viết nội dung báo cáo trên Google Docs</div>
+                        <div class="timeline-step"><div class="timeline-day">Ngày 5</div>Trao đổi &amp; chỉnh sửa chéo nội dung</div>
+                        <div class="timeline-step"><div class="timeline-day">Ngày 6</div>Rà soát bố cục &amp; tài liệu tham khảo</div>
+                        <div class="timeline-step"><div class="timeline-day">Ngày 7</div>Tổng kết &amp; đánh giá hiệu quả nhóm</div>
+                      </div>
+                    </div>
+
+                    <div class="docx-attachment-bar" data-docx-bar="bai4"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ==================== BÀI 5 ==================== -->
+            <article class="project-item" data-project-id="bai5">
+              <button class="project-trigger" type="button" aria-expanded="false">
+                <div class="project-head-left">
+                  <span class="project-chevron"><svg width="16" height="16"><use href="#ic-chevron"/></svg></span>
+                  <div>
+                    <div class="project-kicker-row">
+                      <span class="project-chap-tag">Mục 5.4 · AI tạo sinh</span>
+                    </div>
+                    <h2 class="project-title">Bài 5 - Bài tập 2 của mục 5.4: Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h2>
+                    <p class="project-desc">Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI.</p>
+                  </div>
+                </div>
+              </button>
+              <div class="project-body-wrap">
+                <div class="project-body-inner">
+                  <div class="project-content">
+                    <div class="project-detail-box">
+                      <h4>Chiến dịch: “Gen Z và hành trình giữ gìn bản sắc văn hóa Việt Nam trong thời đại số”</h4>
+                      <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-secondary);">
+                        Thông điệp chính: <strong>“Giữ gìn bản sắc – Tự hào văn hóa Việt”</strong>. Kết hợp 3 công cụ AI tạo sinh bổ trợ lẫn nhau: <strong>ChatGPT</strong> (lên ý tưởng &amp; thông điệp), <strong>DALL-E 3</strong> (tạo hình ảnh minh họa văn hóa) và <strong>Canva AI</strong> (thiết kế poster/infographic hoàn thiện).
+                      </p>
+
+                      <div class="media-gallery poster-grid">
+                        <figure class="media-card poster-img" data-lightbox="assets/media/bai5/image4.jpeg" data-caption="Sản phẩm minh họa tạo bằng DALL-E 3 — Kết nối quá khứ, kiến tạo tương lai">
+                          <img src="assets/media/bai5/image4.jpeg" alt="Poster minh họa Gen Z giữ gìn bản sắc văn hóa Việt tạo bởi DALL-E 3" />
+                          <figcaption class="media-caption">DALL-E 3 · Hình minh họa chiến dịch (nhấn để phóng to)</figcaption>
+                        </figure>
+                        <figure class="media-card poster-img" data-lightbox="assets/media/bai5/image6.png" data-caption="Poster truyền thông thiết kế bằng Canva AI — 5 hành động thiết thực của Gen Z">
+                          <img src="assets/media/bai5/image6.png" alt="Poster Gen Z Keep Vietnamese Culture Alive thiết kế bởi Canva AI" />
+                          <figcaption class="media-caption">Canva AI · Poster truyền thông hoàn thiện (nhấn để phóng to)</figcaption>
+                        </figure>
+                      </div>
+
+                      <div class="step-chip-grid" style="margin-top:16px;">
+                        <div class="step-chip"><strong>1. Tìm hiểu lịch sử</strong>Chủ động học hỏi truyền thống dân tộc</div>
+                        <div class="step-chip"><strong>2. Giữ gìn tiếng Việt</strong>Trân trọng sự trong sáng của tiếng mẹ đẻ</div>
+                        <div class="step-chip"><strong>3. Trang phục &amp; ẩm thực</strong>Tự hào áo dài, áo bà ba &amp; món ngon ba miền</div>
+                        <div class="step-chip"><strong>4. Trải nghiệm văn hóa</strong>Tham gia lễ hội &amp; bảo tồn di sản</div>
+                        <div class="step-chip"><strong>5. Lan tỏa trên MXH</strong>Sáng tạo nội dung số quảng bá Việt Nam</div>
+                      </div>
+                    </div>
+
+                    <div class="docx-attachment-bar" data-docx-bar="bai5"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- ==================== BÀI 6 ==================== -->
+            <article class="project-item" data-project-id="bai6">
+              <button class="project-trigger" type="button" aria-expanded="false">
+                <div class="project-head-left">
+                  <span class="project-chevron"><svg width="16" height="16"><use href="#ic-chevron"/></svg></span>
+                  <div>
+                    <div class="project-kicker-row">
+                      <span class="project-chap-tag">Mục 6.4 · AI có trách nhiệm</span>
+                    </div>
+                    <h2 class="project-title">Bài 6 - Bài tập 4 của mục 6.4: Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h2>
+                    <p class="project-desc">Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực hiện.</p>
+                  </div>
+                </div>
+              </button>
+              <div class="project-body-wrap">
+                <div class="project-body-inner">
+                  <div class="project-content">
+                    <div class="project-detail-box">
+                      <div class="split-info-media">
+                        <div>
+                          <h4>6 Nguyên tắc vàng sử dụng AI có trách nhiệm</h4>
+                          <p style="margin:0 0 10px;font-size:0.86rem;color:var(--ink-secondary);">
+                            Xây dựng dựa trên nghiên cứu <em>Khung năng lực trí tuệ nhân tạo dành cho sinh viên</em> do <strong>Trường ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN</strong> công bố ngày 01/10/2025 (hợp tác cùng Meta), đối chiếu với quy định của Trường ĐH Y Hà Nội.
+                          </p>
+                          <div class="principles-grid">
+                            <div class="principle-card">
+                              <span class="p-num">1</span>
+                              <div><h5>Đúng mục đích</h5><p>AI hỗ trợ tìm ý tưởng &amp; chỉnh sửa, không làm thay toàn bộ bài.</p></div>
+                            </div>
+                            <div class="principle-card">
+                              <span class="p-num">2</span>
+                              <div><h5>Kiểm chứng thông tin</h5><p>Đối chiếu số liệu, trích dẫn với giáo trình &amp; nguồn khoa học uy tín.</p></div>
+                            </div>
+                            <div class="principle-card">
+                              <span class="p-num">3</span>
+                              <div><h5>Minh bạch sử dụng</h5><p>Chủ động khai báo công cụ, mục đích và phạm vi hỗ trợ của AI.</p></div>
+                            </div>
+                            <div class="principle-card">
+                              <span class="p-num">4</span>
+                              <div><h5>Tôn trọng bản quyền</h5><p>Không sao chép tùy tiện; luôn ghi rõ nguồn tài liệu tham khảo.</p></div>
+                            </div>
+                            <div class="principle-card">
+                              <span class="p-num">5</span>
+                              <div><h5>Bảo vệ dữ liệu cá nhân</h5><p>Không tải thông tin nhạy cảm hay tài liệu nội bộ lên AI.</p></div>
+                            </div>
+                            <div class="principle-card">
+                              <span class="p-num">6</span>
+                              <div><h5>Duy trì tư duy độc lập</h5><p>AI là công cụ hỗ trợ tư duy, không phải công cụ thay thế tư duy.</p></div>
+                            </div>
+                          </div>
+                          <div class="disclosure-note">
+                            <strong>Minh bạch AI trong báo cáo:</strong> Công cụ sử dụng: <em>ChatGPT – OpenAI</em> · Ngày sử dụng: <em>02/12/2026</em> · Phạm vi: Hỗ trợ lập dàn ý, gợi ý luận điểm và rà soát nội dung.
+                          </div>
+                        </div>
+
+                        <figure class="media-card poster-img" data-lightbox="assets/media/bai6/image4.png" data-caption="Infographic: Sử dụng AI có trách nhiệm trong học thuật — Đặng Thị Hoàng Giang">
+                          <img src="assets/media/bai6/image4.png" alt="Infographic Sử dụng AI có trách nhiệm trong học thuật" />
+                          <figcaption class="media-caption">Infographic tổng hợp (nhấn để phóng to)</figcaption>
+                        </figure>
+                      </div>
+                    </div>
+
+                    <div class="docx-attachment-bar" data-docx-bar="bai6"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="page-pager">
+            <button class="btn btn-secondary" data-nav="page-1">← Trang 1: Giới thiệu</button>
+            <button class="btn btn-primary" data-nav="page-3">Trang 3: Tổng kết khóa học →</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TRANG 3: TỔNG KẾT KHÓA HỌC
+             ================================================================ -->
+        <section class="page-section" id="page-3" aria-label="Trang 3: Tổng kết khóa học">
+          <div class="section-header">
+            <span class="eyebrow">
+              <span class="star-spark">✦</span> Trang 03 · Chiêm nghiệm &amp; Tri ân <span class="star-spark delay-3">✦</span>
+            </span>
+            <h1 class="section-title">
+              <span class="gold-shimmer-text">TỔNG KẾT KHÓA HỌC</span>
+            </h1>
+            <p class="section-subtitle">
+              Những bài học quý giá, kỹ năng cốt lõi và lời cảm ơn chân thành sau hành trình học phần Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo (VNU1001).
+            </p>
+            <div class="bling-divider"><span class="star-spark">✦</span></div>
+          </div>
+
+          <div class="summary-grid-3">
+            <article class="summary-card glass-card">
+              <div class="summary-icon"><svg class="line-ic"><use href="#ic-sparkle"/></svg></div>
+              <h3>Trải nghiệm &amp; Cảm nhận</h3>
+              <p>
+                Hành trình xây dựng Digital Portfolio là một trải nghiệm ý nghĩa, giúp mình có cơ hội khám phá và phát triển những kỹ năng mới ngoài kiến thức chuyên ngành Đông Nam Á học. Thông qua việc thực hành các công cụ công nghệ số và ứng dụng trí tuệ nhân tạo, mình nhận ra rằng công nghệ không chỉ hỗ trợ việc học tập mà còn mở ra nhiều cơ hội trong nghiên cứu, tìm hiểu và tiếp cận các vấn đề về văn hóa, kinh tế, xã hội của khu vực Đông Nam Á. Đây cũng là cơ hội để mình chủ động hơn trong học tập và từng bước thích nghi với môi trường số.
+              </p>
+            </article>
+
+            <article class="summary-card glass-card">
+              <div class="summary-icon"><svg class="line-ic"><use href="#ic-layers"/></svg></div>
+              <h3>Kiến thức &amp; Kỹ năng cốt lõi</h3>
+              <p>
+                Sau khóa học, mình đã tích lũy được nhiều kiến thức và kỹ năng hữu ích như tổ chức, quản lý dữ liệu và tệp tin; tìm kiếm, đánh giá thông tin học thuật; sử dụng các công cụ cộng tác trực tuyến; xây dựng câu lệnh (Prompt Engineering) và khai thác AI tạo sinh một cách hiệu quả. Đặc biệt, mình hiểu rõ hơn về tầm quan trọng của việc sử dụng AI có trách nhiệm, biết kiểm chứng thông tin và bảo vệ tính trung thực trong học tập. Những kỹ năng này sẽ là nền tảng hỗ trợ mình trong quá trình nghiên cứu, tìm hiểu các quốc gia Đông Nam Á và phát triển năng lực học tập trong tương lai.
+              </p>
+            </article>
+
+            <article class="summary-card glass-card">
+              <div class="summary-icon"><svg class="line-ic"><use href="#ic-award"/></svg></div>
+              <h3>Điểm tâm đắc &amp; Thách thức</h3>
+              <p>
+                Điều khiến mình tâm đắc nhất là có thể tự tay xây dựng một trang web Digital Portfolio với giao diện màu vàng pastel theo sở thích, đồng thời hệ thống hóa và lưu trữ những sản phẩm học tập đã thực hiện trong suốt khóa học. Qua đó, mình không chỉ nhìn lại được quá trình học tập mà còn nhận thấy sự tiến bộ của bản thân trong việc ứng dụng công nghệ vào thực tế. Ban đầu, một số kiến thức về công nghệ số, cách viết Prompt hiệu quả và sử dụng các công cụ AI còn khá mới mẻ, khiến mình gặp không ít khó khăn. Tuy nhiên, nhờ sự chủ động tìm tòi, thực hành và tinh thần không ngừng học hỏi, mình đã từng bước khắc phục những hạn chế và hoàn thành các nhiệm vụ được giao.
+              </p>
+            </article>
+          </div>
+
+          <!-- Lời tri ân & Cảm ơn -->
+          <article class="gratitude-letter">
+            <h3>
+              <span class="star-spark">✦</span> Lời tri ân và Cảm ơn <span class="star-spark delay-1">✦</span>
+            </h3>
+            <p>
+              Để hoàn thành trang web Digital Portfolio cũng như tích lũy được những kiến thức và kỹ năng bổ ích trong suốt khóa học, em xin gửi lời cảm ơn chân thành tới các Thầy/Cô giảng dạy học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (VNU1001). Em trân trọng sự nhiệt tình, tận tâm trong giảng dạy và những hướng dẫn, góp ý quý báu của Thầy/Cô. Nhờ đó, em có cơ hội tiếp cận những kiến thức công nghệ mới, vượt qua những bỡ ngỡ ban đầu và biết cách vận dụng các công cụ số vào quá trình học tập, nghiên cứu.
+            </p>
+            <p>
+              Đồng thời, em xin chân thành cảm ơn Ban Giám hiệu Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội đã tạo điều kiện để sinh viên được tiếp cận với chương trình học tập thiết thực, cập nhật và phù hợp với xu hướng phát triển của thời đại số.
+            </p>
+            <p>
+              Những kiến thức và trải nghiệm từ học phần sẽ là hành trang quý báu, giúp em tiếp tục phát triển bản thân, nâng cao năng lực nghiên cứu và vận dụng công nghệ vào việc tìm hiểu các vấn đề về khu vực Đông Nam Á. Em xin kính chúc quý Thầy/Cô luôn dồi dào sức khỏe, hạnh phúc và thành công trong sự nghiệp giảng dạy!
+            </p>
+
+            <div class="signature-block">
+              <div class="sig-label">SINH VIÊN THỰC HIỆN</div>
+              <div class="sig-name">Đặng Thị Hoàng Giang</div>
+              <div class="sig-meta">MSV: 25030400 · Ngành Đông Nam Á học · Lớp HP: VNU1001 QHX 8</div>
+            </div>
+          </article>
+
+          <div class="page-pager">
+            <button class="btn btn-secondary" data-nav="page-2">← Trang 2: Bài tập / Dự án</button>
+            <button class="btn btn-primary" data-nav="page-1">Quay về Trang 1: Giới thiệu</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="assets/ussh-logo.png" alt="USSH Logo" />
+            <div>
+              <h4>Đặng Thị Hoàng Giang</h4>
+              <p class="footer-tagline">Làm chủ công nghệ số, kiến tạo tương lai toàn cầu.</p>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h5>Đường dẫn nhanh</h5>
+            <ul class="footer-links">
+              <li><button type="button" data-nav="page-1">Giới thiệu</button></li>
+              <li><button type="button" data-nav="page-2">Bài tập / Dự án</button></li>
+              <li><button type="button" data-nav="page-3">Tổng kết khóa học</button></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-class-info">
+            <h5>Thông tin lớp học</h5>
+            <p><strong>Môn học:</strong> Nhập môn Công nghệ số &amp; ứng dụng trí tuệ nhân tạo</p>
+            <p><strong>Lớp HP:</strong> VNU1001 QHX 8</p>
+            <p><strong>Trường:</strong> Đại học Khoa học Xã hội và Nhân văn - ĐHQGHN</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span class="star-spark">✦</span> © 2026 Đặng Thị Hoàng Giang · MSV 25030400 · VNU-USSH <span class="star-spark delay-2">✦</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Đóng ảnh">×</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
